@@ -15,10 +15,43 @@ A documentação completa do produto está em [`docs/`](./docs):
 
 ## Stack
 
-- **Frontend:** Vue.js
-- **Backend:** Python com FastAPI
-- **Deploy:** AWS Lambda + API Gateway; frontend em GitHub Pages (MVP) e CloudFront (produção)
-- **CI/CD:** GitHub Actions
+- **Frontend:** Vue 3 + Vite + Vue Router (`frontend/`)
+- **Backend:** Python + FastAPI + SQLAlchemy (`backend/`)
+- **Deploy:** AWS Lambda + API Gateway (backend) e GitHub Pages/CloudFront (frontend)
+- **CI/CD:** GitHub Actions (`.github/workflows/`)
+
+## Execução local
+
+### Backend
+
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+uvicorn app.main:app --reload --port 8000
+```
+
+API em http://127.0.0.1:8000 · Documentação interativa em http://127.0.0.1:8000/docs
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+Aplicação em http://localhost:5173 (ou próxima porta livre). A URL da API pode ser ajustada com `VITE_API_URL`.
+
+## Testes
+
+```bash
+cd backend
+python -m pytest
+```
+
+Cobertura mínima configurada: 80% (atual: ~97%). O CI executa os testes do backend e o build do frontend em cada pull request.
 
 ## Insumo original
 

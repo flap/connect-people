@@ -1,0 +1,41 @@
+name: Deploy backend (AWS Lambda)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/deploy-backend.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    # Só executa quando a integração com AWS estiver configurada no repositório.
+    if: ${{ vars.AWS_DEPLOY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+      - name: Empacotar aplicação
+        run: |
+          pip install -r requirements.txt -t package/
+          cp -r app lambda_handler.py package/
+          cd package && zip -r ../function.zip . > /dev/null
+      - name: Publicar no Lambda
+        run: |
+          aws lambda update-function-code \
+            --function-name "${{ vars.AWS_LAMBDA_FUNCTION }}" \
+            --zip-file fileb://function.zip
