@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connect People — Pitch de 5 minutos</title>
+    <style>
+      :root {
+        --navy: #1b2431;
+        --navy-soft: #27364a;
+        --green: #00ff78;
+        --green-soft: #00eb6e;
+        --light: #f0f2f5;
+        --muted: rgba(240, 242, 245, 0.72);
+        --line: rgba(240, 242, 245, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-snap-type: y mandatory;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Sora", "Avenir Next", "Segoe UI", Arial, sans-serif;
+        font-weight: 300;
+        background: var(--navy);
+        color: var(--light);
+        line-height: 1.5;
+      }
+
+      .slide {
+        position: relative;
+        min-height: 100vh;
+        padding: 56px 64px 64px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        scroll-snap-align: start;
+        break-inside: avoid;
+        background:
+          radial-gradient(circle at 88% 12%, rgba(0, 255, 120, 0.12), transparent 34%),
+          var(--navy);
+      }
+
+      .slide:nth-child(even) {
+        background:
+          radial-gradient(circle at 10% 90%, rgba(0, 255, 120, 0.09), transparent 32%),
+          var(--navy-soft);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        font-size: 14px;
+      }
+
+      .brand-mark {
+        background: var(--green);
+        color: var(--navy);
+        border-radius: 8px;
+        padding: 4px 8px;
+        letter-spacing: 0.02em;
+      }
+
+      .kicker {
+        color: var(--green);
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-weight: 600;
+        font-size: 13px;
+        margin: 0;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        font-size: clamp(44px, 6vw, 74px);
+        line-height: 1.08;
+        margin-bottom: 8px;
+        max-width: 16ch;
+      }
+
+      h2 {
+        font-size: clamp(30px, 3.6vw, 46px);
+        line-height: 1.15;
+        margin-bottom: 0;
+        max-width: 24ch;
+      }
+
+      h3 {
+        font-size: 20px;
+        margin-bottom: 8px;
+        color: var(--green);
+      }
+
+      .subtitle {
+        font-size: clamp(19px, 2vw, 26px);
+        color: var(--muted);
+        max-width: 34ch;
+      }
+
+      .highlight {
+        color: var(--green);
+      }
+
+      .grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.055);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px;
+      }
+
+      .card p:last-child {
+        margin-bottom: 0;
+      }
+
+      .big-number {
+        font-size: 44px;
+        font-weight: 700;
+        color: var(--green);
+        line-height: 1.1;
+      }
+
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        align-items: stretch;
+      }
+
+      .step {
+        position: relative;
+        background: rgba(255, 255, 255, 0.055);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 16px;
+      }
+
+      .step-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--green);
+        color: var(--navy);
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .step p {
+        margin-bottom: 0;
+        font-size: 15px;
+        color: var(--muted);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 17px;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+
+      th {
+        color: var(--green);
+        font-weight: 600;
+      }
+
+      .pill {
+        display: inline-block;
+        border: 1px solid var(--green);
+        color: var(--green);
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 14px;
+        margin: 4px 6px 0 0;
+      }
+
+      .roadmap {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .phase {
+        border-top: 4px solid var(--green);
+        background: rgba(255, 255, 255, 0.055);
+        border-radius: 12px;
+        padding: 20px;
+      }
+
+      .phase h3 {
+        color: var(--light);
+        font-size: 18px;
+      }
+
+      .phase p {
+        color: var(--muted);
+        font-size: 15px;
+        margin-bottom: 0;
+      }
+
+      .footer {
+        margin-top: auto;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        color: var(--muted);
+        font-size: 13px;
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+      }
+
+      .notes {
+        font-size: 14px;
+        color: var(--muted);
+        border-left: 3px solid var(--green);
+        padding-left: 14px;
+        max-width: 80ch;
+      }
+
+      .notes summary {
+        cursor: pointer;
+        color: var(--green);
+        font-weight: 600;
+      }
+
+      .cta {
+        display: inline-block;
+        align-self: flex-start;
+        background: var(--green);
+        color: var(--navy);
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: 10px;
+        padding: 14px 22px;
+        font-size: 20px;
+      }
+
+      .hint {
+        position: fixed;
+        right: 18px;
+        bottom: 14px;
+        background: rgba(27, 36, 49, 0.85);
+        color: var(--muted);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        z-index: 5;
+      }
+
+      @media all and (max-width: 860px) {
+        .slide {
+          padding: 36px 26px 48px;
+        }
+
+        .grid-3,
+        .grid-2,
+        .roadmap,
+        .flow {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @page {
+        size: 13.333in 7.5in;
+        margin: 0;
+      }
+
+      @media print {
+        html {
+          scroll-snap-type: none;
+        }
+
+        .slide {
+          width: 13.333in;
+          height: 7.5in;
+          min-height: 7.5in;
+          padding: 0.45in 0.55in;
+          break-after: page;
+        }
+
+        .slide:last-child {
+          break-after: auto;
+        }
+
+        .slide.compact {
+          gap: 12px;
+          padding-top: 0.35in;
+          padding-bottom: 0.35in;
+        }
+
+        .slide.compact h2 {
+          font-size: 34px;
+          max-width: 30ch;
+        }
+
+        .slide.compact .flow {
+          gap: 8px;
+        }
+
+        .slide.compact .step {
+          padding: 10px 12px;
+        }
+
+        .slide.compact .step-number {
+          width: 24px;
+          height: 24px;
+          margin-bottom: 6px;
+        }
+
+        .slide.compact .step h3 {
+          font-size: 16px;
+          margin-bottom: 4px;
+        }
+
+        .slide.compact .step p,
+        .slide.compact .card p {
+          font-size: 13px;
+        }
+
+        .slide.compact .grid {
+          gap: 10px;
+        }
+
+        .slide.compact .card {
+          padding: 12px 14px;
+        }
+
+        .slide.compact .card h3 {
+          font-size: 16px;
+        }
+
+        .notes,
+        .hint {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <p class="hint">Role para navegar · Abra "Roteiro" para ver a fala</p>
+
+    <section class="slide" aria-label="Slide 1 de 9: abertura">
+      <div class="brand"><span class="brand-mark">CP</span> CONNECT PEOPLE</div>
+      <p class="kicker">Pitch · 5 minutos</p>
+      <h1>Evidências práticas conectam pessoas a oportunidades.</h1>
+      <p class="subtitle">
+        Desafios por nível, feedback estruturado e perfis verificáveis para
+        candidatos, tutores e empresas.
+      </p>
+      <p><span class="pill">Vue.js</span><span class="pill">FastAPI</span><span class="pill">AWS Serverless</span></p>
+      <details class="notes">
+        <summary>Roteiro · 0:00–0:15 (15s)</summary>
+        <p>
+          "Nos próximos cinco minutos eu vou mostrar o Connect People: uma
+          plataforma que troca promessas de currículo por evidências práticas.
+          A proposta é simples: ajudar pessoas a conquistar a vaga desejada —
+          e ajudar empresas a enxergar o que cada pessoa realmente sabe fazer."
+        </p>
+      </details>
+      <div class="footer">
+        <span>Connect People · 2026</span>
+        <span>01 / 09 · 0:00–0:15</span>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Slide 2 de 9: problema">
+      <div class="brand"><span class="brand-mark">CP</span> O PROBLEMA</div>
+      <p class="kicker">Contratação baseada em sinais fracos</p>
+      <h2>Currículo não comprova competência. E quase ninguém recebe feedback.</h2>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Candidatos</h3>
+          <p>
+            Habilidades autodeclaradas, dezenas de candidaturas sem retorno e
+            mentoria disponível só para quem já tem networking.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Empresas</h3>
+          <p>
+            Triagem por palavras-chave, entrevistas sem padrão entre
+            entrevistadores e semanas para descobrir o nível real da pessoa.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Mercado</h3>
+          <p>
+            Cada empresa cria seu próprio teste. O candidato refaz avaliações
+            equivalentes — e o resultado anterior vira lixo.
+          </p>
+        </article>
+      </div>
+      <p class="subtitle">
+        O custo aparece dos dois lados: <span class="highlight">tempo, dinheiro e oportunidade perdida.</span>
+      </p>
+      <details class="notes">
+        <summary>Roteiro · 0:15–0:50 (35s)</summary>
+        <p>
+          "Hoje o candidato afirma que sabe Vue ou Python, mas não tem como
+          provar isso antes da entrevista. Ele manda currículo, espera e, na
+          maioria das vezes, não recebe feedback nenhum. Do outro lado, a
+          empresa faz triagem por palavra-chave e gasta horas de gente técnica
+          tentando calibrar o nível da pessoa. É um processo caro, subjetivo e
+          que ainda exclui quem não tem uma rede de contatos."
+        </p>
+      </details>
+      <div class="footer">
+        <span>Dor central: falta de evidência + falta de retorno</span>
+        <span>02 / 09 · 0:15–0:50</span>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Slide 3 de 9: solução">
+      <div class="brand"><span class="brand-mark">CP</span> A SOLUÇÃO</div>
+      <p class="kicker">Um ciclo, três atores</p>
+      <h2>Uma plataforma onde habilidade vira histórico verificável.</h2>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Tutores</h3>
+          <p>
+            Cadastram desafios por nível com critérios claros, avaliam os
+            repositórios e registram feedback estruturado.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Candidatos</h3>
+          <p>
+            Submetem desafios do seu nível, recebem feedback, evoluem e
+            constroem um perfil profissional com histórico real.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Empresas</h3>
+          <p>
+            Buscam profissionais por perfil, nível e skills — com evidências —
+            e divulgam vagas para uma comunidade qualificada.
+          </p>
+        </article>
+      </div>
+      <p class="subtitle">
+        A virada: <span class="highlight">uma submissão avaliada serve para várias empresas.</span>
+      </p>
+      <details class="notes">
+        <summary>Roteiro · 0:50–1:30 (40s)</summary>
+        <p>
+          "O Connect People cria um ciclo entre três atores. O tutor estrutura
+          o desafio e define o que é bom em cada nível. O candidato resolve no
+          repositório dele, recebe feedback e transforma essa avaliação em
+          histórico público. A empresa entra no fim do funil, com muito mais
+          sinal e muito menos ruído. E o melhor: a avaliação não morre num
+          processo seletivo — ela vira um ativo do candidato."
+        </p>
+      </details>
+      <div class="footer">
+        <span>Desafio → avaliação → perfil → oportunidade</span>
+        <span>03 / 09 · 0:50–1:30</span>
+      </div>
+    </section>
+
+    <section class="slide compact" aria-label="Slide 4 de 9: como funciona">
+      <div class="brand"><span class="brand-mark">CP</span> COMO FUNCIONA</div>
+      <p class="kicker">Do repositório à contratação</p>
+      <h2>Cinco passos, com regras que protegem a qualidade.</h2>
+      <div class="flow">
+        <article class="step">
+          <span class="step-number">1</span>
+          <h3>Desafio</h3>
+          <p>Tutor publica por nível, com critérios explícitos.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">2</span>
+          <h3>Submissão</h3>
+          <p>Candidato envia o repositório, dentro do seu nível.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">3</span>
+          <h3>Feedback</h3>
+          <p>Tutor aprova ou reprova — sempre com parecer escrito.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">4</span>
+          <h3>Evolução</h3>
+          <p>Duas aprovações no nível habilitam a progressão.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">5</span>
+          <h3>Match</h3>
+          <p>Empresa encontra o perfil e divulga a vaga.</p>
+        </article>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>Regras que importam</h3>
+          <p>
+            Tentativas preservam o histórico; submissão pendente não duplica;
+            feedback é obrigatório; perfil público é opt-in.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Confiança por padrão</h3>
+          <p>
+            E-mail e contato ficam fora do perfil público. Empresa vê
+            evidências, não dados sensíveis.
+          </p>
+        </article>
+      </div>
+      <details class="notes">
+        <summary>Roteiro · 1:30–2:15 (45s)</summary>
+        <p>
+          "O fluxo tem cinco passos. O tutor publica um desafio com critérios
+          públicos. O candidato só submete no nível dele ou abaixo — isso evita
+          frustração e mantém a régua. A avaliação sempre gera feedback
+          escrito, mesmo na reprovação. Com duas aprovações no nível, o
+          candidato fica elegível à progressão, confirmada por um tutor. E a
+          empresa entra no match, buscando por evidências, com perfil público
+          controlado pelo candidato."
+        </p>
+      </details>
+      <div class="footer">
+        <span>Qualidade = critérios + feedback + histórico</span>
+        <span>04 / 09 · 1:30–2:15</span>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Slide 5 de 9: diferenciais">
+      <div class="brand"><span class="brand-mark">CP</span> DIFERENCIAIS</div>
+      <p class="kicker">Menos promessa, mais prova</p>
+      <h2>O que muda na prática.</h2>
+      <table aria-label="Comparativo entre recrutamento tradicional e Connect People">
+        <thead>
+          <tr>
+            <th>Recrutamento tradicional</th>
+            <th>Connect People</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Skill autodeclarada no currículo</td>
+            <td>Repositório avaliado por um tutor</td>
+          </tr>
+          <tr>
+            <td>Entrevista sem régua entre avaliadores</td>
+            <td>Desafio por nível com critérios públicos</td>
+          </tr>
+          <tr>
+            <td>Feedback genérico — quando existe</td>
+            <td>Feedback obrigatório, registrado e consultável</td>
+          </tr>
+          <tr>
+            <td>Teste novo a cada processo seletivo</td>
+            <td>Avaliação reutilizável para várias empresas</td>
+          </tr>
+          <tr>
+            <td>Mentoria depende de networking</td>
+            <td>Tutores alcançam a comunidade inteira</td>
+          </tr>
+        </tbody>
+      </table>
+      <details class="notes">
+        <summary>Roteiro · 2:15–2:55 (40s)</summary>
+        <p>
+          "O diferencial não é ter mais um portal de vagas. É mudar o tipo de
+          sinal usado na decisão. Em vez de skill autodeclarada, repositório
+          avaliado. Em vez de entrevista sem régua, critério por nível. Em vez
+          de feedback que some, histórico permanente. E a avaliação deixa de
+          ser descartável: o mesmo desafio avaliado abre portas em várias
+          empresas."
+        </p>
+      </details>
+      <div class="footer">
+        <span>Evidência &gt; autodeclaração · Reuso &gt; retrabalho</span>
+        <span>05 / 09 · 2:15–2:55</span>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Slide 6 de 9: tração">
+      <div class="brand"><span class="brand-mark">CP</span> TRAÇÃO</div>
+      <p class="kicker">Comunidade primeiro</p>
+      <h2>Distribuição por quem já forma e conecta profissionais.</h2>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="big-number">1.000</div>
+          <h3>pessoas</h3>
+          <p>
+            Meta de alcance: escolas, universidades, grupos de profissionais,
+            User Groups e comunidades parceiras.
+          </p>
+        </article>
+        <article class="card">
+          <div class="big-number">1.000</div>
+          <h3>repositórios</h3>
+          <p>
+            Meta de engajamento: submissões avaliadas como medida de que a
+            comunidade está praticando de verdade.
+          </p>
+        </article>
+        <article class="card">
+          <div class="big-number">5+</div>
+          <h3>empresas no piloto</h3>
+          <p>
+            Validação da ponta de demanda antes de escalar: vagas reais,
+            contratações originadas e feedback do funil.
+          </p>
+        </article>
+      </div>
+      <p class="subtitle">
+        Métricas de qualidade: <span class="highlight">100% das submissões com feedback</span>
+        e avaliação em até 7 dias.
+      </p>
+      <details class="notes">
+        <summary>Roteiro · 2:55–3:30 (35s)</summary>
+        <p>
+          "A estratégia de tração é comunidade primeiro. A meta é alcançar mil
+          pessoas por escolas, universidades, grupos profissionais e User
+          Groups, e transformar isso em mil repositórios avaliados. No lado da
+          demanda, o piloto começa com pelo menos cinco empresas. São metas de
+          execução — não resultados prontos. O indicador que não negociamos é
+          qualidade: toda submissão recebe feedback."
+        </p>
+      </details>
+      <div class="footer">
+        <span>Metas de execução, não resultados declarados</span>
+        <span>06 / 09 · 2:55–3:30</span>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Slide 7 de 9: roadmap e tecnologia">
+      <div class="brand"><span class="brand-mark">CP</span> ROADMAP</div>
+      <p class="kicker">MVP funcional, entrega incremental</p>
+      <h2>A base já está construída — agora é validar com gente real.</h2>
+      <div class="roadmap">
+        <article class="phase">
+          <h3>Fase 1 · MVP</h3>
+          <p>
+            Cadastros, desafios por nível, submissões, avaliação com feedback e
+            perfil profissional. Estimativa: 8–10 semanas.
+          </p>
+        </article>
+        <article class="phase">
+          <h3>Fase 2 · Empresas</h3>
+          <p>
+            Busca de profissionais, vagas e candidaturas. Estimativa:
+            6–8 semanas.
+          </p>
+        </article>
+        <article class="phase">
+          <h3>Fase 3 · Escala</h3>
+          <p>
+            Notificações, progressão de nível, observabilidade e hardening.
+            Estimativa: 4–6 semanas.
+          </p>
+        </article>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>Stack</h3>
+          <p>
+            Vue 3 no frontend; Python/FastAPI no backend; AWS Lambda + API
+            Gateway; GitHub Actions no CI/CD.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Engenharia</h3>
+          <p>
+            33 testes automatizados, 97% de cobertura no backend, build de
+            produção validado e smoke test ponta a ponta.
+          </p>
+        </article>
+      </div>
+      <details class="notes">
+        <summary>Roteiro · 3:30–4:05 (35s)</summary>
+        <p>
+          "Isso não é só conceito. O MVP já está implementado: API em FastAPI,
+          frontend em Vue, deploy serverless na AWS e pipeline no GitHub
+          Actions. São 33 testes automatizados e 97 por cento de cobertura no
+          backend. O roadmap agora é validar o ciclo de desafios, conectar as
+          empresas do piloto e endurecer a operação para escalar."
+        </p>
+      </details>
+      <div class="footer">
+        <span>github.com/flap/connect-people</span>
+        <span>07 / 09 · 3:30–4:05</span>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Slide 8 de 9: contrapartidas AWS">
+      <div class="brand"><span class="brand-mark">CP</span> CONTRAPARTIDAS AWS</div>
+      <p class="kicker">Proposta de parceria</p>
+      <h2>O que a AWS ganha ao apoiar o Connect People.</h2>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Adoção e referência técnica</h3>
+          <p>
+            Arquitetura aberta com Lambda, API Gateway, CloudFront e GitHub
+            Actions — um caso real e reutilizável de serverless na AWS.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Caso, conteúdo e evangelização</h3>
+          <p>
+            Métricas públicas de uso, custo e evolução; workshops e desafios
+            práticos de AWS serverless, com visibilidade da parceria mediante
+            acordo prévio.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Comunidade e talentos</h3>
+          <p>
+            Meta de 1.000 pessoas e 1.000 repositórios, com presença em
+            escolas, universidades, grupos profissionais e User Groups.
+          </p>
+        </article>
+      </div>
+      <p class="subtitle">
+        Em troca de <span class="highlight">créditos e mentoria técnica</span>,
+        o projeto devolve adoção, conteúdo e comunidade.
+      </p>
+      <details class="notes">
+        <summary>Roteiro · 4:05–4:35 (30s)</summary>
+        <p>
+          "Se houver apoio da AWS, a contrapartida é gerar adoção real e
+          mensurável. O projeto vira uma arquitetura de referência aberta com
+          Lambda, API Gateway e CloudFront, publica métricas de uso e custo e
+          leva serverless para escolas, universidades e User Groups. Também
+          produzimos workshops e desafios práticos. Em troca de créditos e
+          mentoria técnica, a AWS ganha um caso concreto, conteúdo e uma
+          comunidade que aprende construindo. Isso é uma proposta de parceria,
+          a ser formalizada."
+        </p>
+      </details>
+      <div class="footer">
+        <span>Proposta de parceria — sujeita a acordo com a AWS</span>
+        <span>08 / 09 · 4:05–4:35</span>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Slide 9 de 9: convite">
+      <div class="brand"><span class="brand-mark">CP</span> O CONVITE</div>
+      <p class="kicker">Próximos 90 dias</p>
+      <h2>Três parcerias para tirar o piloto do papel.</h2>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Tutores</h3>
+          <p>Curadoria dos primeiros desafios por nível e SLA de avaliação de 7 dias.</p>
+        </article>
+        <article class="card">
+          <h3>Empresas</h3>
+          <p>Vagas reais no piloto e feedback sobre a qualidade dos candidatos.</p>
+        </article>
+        <article class="card">
+          <h3>Comunidades</h3>
+          <p>Divulgação em escolas, universidades e User Groups para chegar a 1.000 pessoas.</p>
+        </article>
+      </div>
+      <p class="subtitle">
+        O futuro da contratação não é promessa de currículo.
+        <span class="highlight">É evidência prática.</span>
+      </p>
+      <a class="cta" href="https://github.com/flap/connect-people">github.com/flap/connect-people</a>
+      <details class="notes">
+        <summary>Roteiro · 4:35–5:00 (25s)</summary>
+        <p>
+          "Para os próximos noventa dias, o convite é direto: tutores para
+          curar os primeiros desafios e manter o feedback girando; empresas
+          para colocar vagas reais no piloto; e comunidades para levar a
+          plataforma a mil pessoas. O Connect People existe para que a próxima
+          oportunidade seja conquistada por aquilo que a pessoa consegue
+          construir — não pelo que ela escreve no currículo."
+        </p>
+      </details>
+      <div class="footer">
+        <span>Connect People · evidências práticas, oportunidades reais</span>
+        <span>09 / 09 · 4:35–5:00</span>
+      </div>
+    </section>
+  </body>
+</html>
