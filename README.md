@@ -22,7 +22,7 @@ A documentação completa do produto está em [`docs/`](./docs):
 
 ## Pitch (5 minutos)
 
-- [Apresentação em HTML](./docs/apresentacao/pitch-connect-people.html) — 8 slides com tempo e roteiro por slide
+- [Apresentação em HTML](./docs/apresentacao/pitch-connect-people.html) — 9 slides com tempo e roteiro por slide
 - [Apresentação em PDF](./docs/apresentacao/pitch-connect-people.pdf) — versão para compartilhar e imprimir
 
 ## Execução local
